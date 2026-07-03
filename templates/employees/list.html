@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-semibold">Реестр сотрудников</h1>
+    <a href="/employees/new" class="text-blue-600 hover:underline italic">+ Добавить сотрудника</a>
+</div>
+
+<form method="get" action="/employees" class="bg-white border border-gray-200 rounded-lg p-4 mb-6 space-y-4">
+    <input
+        type="text"
+        name="q"
+        value="{{ q }}"
+        placeholder="Поиск по ФИО, возрасту, телефону"
+        class="w-full border border-gray-300 rounded px-3 py-2"
+    >
+    <div class="flex flex-wrap items-end gap-6">
+        <div>
+            <div class="font-medium mb-1">Пол:</div>
+            <label class="flex items-center gap-1 text-sm">
+                <input type="checkbox" name="gender" value="M"
+                    {% if not selected_genders or "M" in selected_genders %}checked{% endif %}>
+                Муж
+            </label>
+            <label class="flex items-center gap-1 text-sm">
+                <input type="checkbox" name="gender" value="F"
+                    {% if not selected_genders or "F" in selected_genders %}checked{% endif %}>
+                Жен
+            </label>
+        </div>
+        <div>
+            <div class="font-medium mb-1">Возраст:</div>
+            <div class="flex items-center gap-2">
+                <input type="number" name="age_from" min="0" value="{{ age_from }}" placeholder="с"
+                    class="w-20 border border-gray-300 rounded px-2 py-1">
+                <input type="number" name="age_to" min="0" value="{{ age_to }}" placeholder="по"
+                    class="w-20 border border-gray-300 rounded px-2 py-1">
+            </div>
+        </div>
+        <button type="submit" class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700">
+            Поиск
+        </button>
+    </div>
+</form>
+
+<div class="bg-white border border-gray-200 rounded-lg overflow-visible">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-100 text-left">
+            <tr>
+                <th class="px-3 py-2 italic font-medium">№ id</th>
+                <th class="px-3 py-2 italic font-medium">Фото</th>
+                <th class="px-3 py-2 italic font-medium">ФИО</th>
+                <th class="px-3 py-2 italic font-medium">Возраст</th>
+                <th class="px-3 py-2 italic font-medium">Телефон</th>
+                <th class="px-3 py-2 italic font-medium">Пол</th>
+                <th class="px-3 py-2 italic font-medium">Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in employees %}
+            <tr class="border-t border-gray-100">
+                <td class="px-3 py-2 italic">{{ e.id }}</td>
+                <td class="px-3 py-2">
+                    <div class="relative w-10 h-10 group">
+                        <img
+                            src="{{ '/media/' + e.photo_path if e.photo_path else '/static/img/avatar-placeholder.svg' }}"
+                            alt=""
+                            class="w-10 h-10 object-cover rounded border border-gray-200 transition-transform duration-200 group-hover:scale-[3] group-hover:z-20 group-hover:relative group-hover:shadow-lg"
+                        >
+                    </div>
+                </td>
+                <td class="px-3 py-2 italic">{{ e.full_name }}</td>
+                <td class="px-3 py-2 italic">{{ e.age }} лет</td>
+                <td class="px-3 py-2">{{ e.phone or "" }}</td>
+                <td class="px-3 py-2 italic {{ 'text-blue-600' if e.gender.value == 'M' else 'text-pink-600' }}">
+                    {{ "Муж." if e.gender.value == "M" else "Жен." }}
+                </td>
+                <td class="px-3 py-2">
+                    <a href="/employees/{{ e.id }}/edit" class="text-blue-600 hover:underline italic">Ред.</a>,
+                    <form method="post" action="/employees/{{ e.id }}/delete" class="js-confirm-delete inline">
+                        <button type="submit" class="text-blue-600 hover:underline italic">удал</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" class="px-3 py-6 text-center text-gray-500">Сотрудники не найдены</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% include "partials/pagination.html" %}
+{% endblock %}

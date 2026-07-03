@@ -1,0 +1,5 @@
+/* Small overrides Tailwind utility classes can't express inline. */
+
+table td, table th {
+    vertical-align: middle;
+}
