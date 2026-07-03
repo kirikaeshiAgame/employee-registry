@@ -14,7 +14,9 @@ EXAMPLES = [
         first_name="Пётр",
         middle_name="Петрович",
         phone="+79254455667",
-        birth_date=date(date.today().year - 19, 11, 15),
+        # Jan 1 guarantees the birthday has already occurred this year, so the
+        # displayed age is always exactly 19 regardless of today's date.
+        birth_date=date(date.today().year - 19, 1, 1),
         gender=Gender.MALE,
     ),
     dict(
@@ -22,7 +24,7 @@ EXAMPLES = [
         first_name="Пётр",
         middle_name="Олегович",
         phone="+79254455667",
-        birth_date=date(date.today().year - 25, 3, 10),
+        birth_date=date(date.today().year - 25, 1, 1),
         gender=Gender.FEMALE,
     ),
 ]
