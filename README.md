@@ -8,7 +8,7 @@ Python, FastAPI, SQLAlchemy, SQLite (локально) / PostgreSQL (прод), 
 
 ## Демо
 
-- Демо: _ссылка появится после деплоя_
+- Демо: [https://employee-registry-1vpc.onrender.com](https://employee-registry-1vpc.onrender.com)
 - Примечание: на бесплатном тарифе хостинга сервис "засыпает" при простое — первый запрос после паузы может занять 30-60 секунд.
 - Известное ограничение: файловая система бесплатного веб-сервиса эфемерна — загруженные фото сотрудников не переживают редеплой (см. раздел «Деплой» ниже).
 
@@ -38,8 +38,8 @@ tests/                    # pytest-тесты (CRUD, роуты, валидац�
 
 **Windows (PowerShell):**
 ```powershell
-git clone <repo-url>
-cd Astrom
+git clone https://github.com/kirikaeshiAgame/employee-registry.git
+cd employee-registry
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -49,8 +49,8 @@ uvicorn app.main:app --reload
 
 **macOS / Linux:**
 ```bash
-git clone <repo-url>
-cd Astrom
+git clone https://github.com/kirikaeshiAgame/employee-registry.git
+cd employee-registry
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
